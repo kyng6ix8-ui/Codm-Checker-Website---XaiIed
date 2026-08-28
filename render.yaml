@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: exiled-codm-checker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:application --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: exiled2024
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    plan: free
+    autoDeploy: true
